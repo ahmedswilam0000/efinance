@@ -1,0 +1,42 @@
+@using StudentApp.Domain.Entities
+@{
+    var students = ViewBag.Students as List<Student>;
+    var courses = ViewBag.Courses as List<Course>;
+}
+
+<div class="card">
+    <h2>Enroll Student</h2>
+
+    <form method="post" action="/Enrollments/Create">
+        <div class="field">
+            <label>Student</label>
+            <select name="studentId" required>
+                <option value="">— Choose a student —</option>
+                @if (students != null)
+                {
+                    foreach (var s in students)
+                    {
+                        <option value="@s.StudentId">@s.FirstName @s.LastName</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label>Course</label>
+            <select name="courseId" required>
+                <option value="">— Choose a course —</option>
+                @if (courses != null)
+                {
+                    foreach (var c in courses)
+                    {
+                        <option value="@c.CourseId">@c.CourseName (@c.CourseCode)</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Enroll</button>
+    </form>
+
+    <a href="/Enrollments" class="back-link">&larr; Back to list</a>
+</div>

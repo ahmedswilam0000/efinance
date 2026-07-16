@@ -1,0 +1,33 @@
+@model StudentApp.Domain.Entities.Course
+@using StudentApp.Domain.Entities
+@{
+    var instructors = ViewBag.Instructors as List<Instructor>;
+}
+
+<div class="card">
+    <h2>Edit @Model.CourseName</h2>
+
+    <form method="post" action="/Courses/Edit/@Model.CourseId">
+        <div class="field">
+            <label>Credit Hours</label>
+            <input type="number" name="creditHours" value="@Model.CreditHours" required />
+        </div>
+        <div class="field">
+            <label>Instructor</label>
+            <select name="instructorId">
+                <option value="">— None —</option>
+                @if (instructors != null)
+                {
+                    foreach (var i in instructors)
+                    {
+                        <option value="@i.InstructorId" selected="@(i.InstructorId == Model.InstructorId)">@i.FirstName @i.LastName</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <a href="/Courses" class="back-link">&larr; Back to list</a>
+</div>

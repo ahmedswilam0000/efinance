@@ -1,0 +1,48 @@
+@model List<StudentApp.Domain.Entities.Instructor>
+
+<div class="card">
+    <h2>Instructors</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="message @(((bool)TempData["Success"]!) ? "ok" : "err")">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="add-row">
+        <a href="/Instructors/Create" class="btn">+ Add Instructor</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="empty">No instructors yet.</p>
+    }
+    else
+    {
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+            @foreach (var i in Model)
+            {
+                <tr>
+                    <td><span class="id-badge">#@i.InstructorId</span></td>
+                    <td>@i.FirstName @i.LastName</td>
+                    <td>@i.Email</td>
+                    <td>@i.Department</td>
+                    <td class="actions">
+                        <a href="/Instructors/Edit/@i.InstructorId" class="btn btn-secondary" style="padding:6px 12px;font-size:11px;">Edit</a>
+                        <form method="post" action="/Instructors/Delete/@i.InstructorId" class="inline">
+                            <button type="submit" class="btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

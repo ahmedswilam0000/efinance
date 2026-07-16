@@ -1,0 +1,16 @@
+@model StudentApp.Domain.Entities.Student
+
+<div class="card">
+    <h2>Edit @Model.FirstName @Model.LastName</h2>
+
+    <form method="post" action="/Students/Edit/@Model.StudentId">
+        <div class="field">
+            <label>Enrollment Year</label>
+            <input type="number" name="enrollmentYear" value="@Model.EnrollmentYear" required />
+        </div>
+
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <a href="/Students" class="back-link">&larr; Back to list</a>
+</div>

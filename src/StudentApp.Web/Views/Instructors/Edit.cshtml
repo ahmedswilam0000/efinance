@@ -1,0 +1,16 @@
+@model StudentApp.Domain.Entities.Instructor
+
+<div class="card">
+    <h2>Edit @Model.FirstName @Model.LastName</h2>
+
+    <form method="post" action="/Instructors/Edit/@Model.InstructorId">
+        <div class="field">
+            <label>Department</label>
+            <input type="text" name="department" value="@Model.Department" />
+        </div>
+
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <a href="/Instructors" class="back-link">&larr; Back to list</a>
+</div>

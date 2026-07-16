@@ -1,0 +1,26 @@
+<div class="card">
+    <h2>Add Instructor</h2>
+
+    <form method="post" action="/Instructors/Create">
+        <div class="field">
+            <label>First Name</label>
+            <input type="text" name="firstName" required />
+        </div>
+        <div class="field">
+            <label>Last Name</label>
+            <input type="text" name="lastName" required />
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" required />
+        </div>
+        <div class="field">
+            <label>Department</label>
+            <input type="text" name="department" />
+        </div>
+
+        <button type="submit" class="btn">Save Instructor</button>
+    </form>
+
+    <a href="/Instructors" class="back-link">&larr; Back to list</a>
+</div>

@@ -1,0 +1,194 @@
+/* ===== Design tokens ===== */
+:root {
+  --ink: #1B2A41;       /* deep navy - headers, nav */
+  --paper: #FAF7F1;     /* warm cream background */
+  --card: #FFFFFF;
+  --gold: #B08D2E;      /* academic gold accent */
+  --text: #2A2A28;
+  --text-muted: #6B6B63;
+  --border: #E4DFD3;
+  --danger: #A6432E;
+  --success: #3D6B4A;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: "Georgia", "Iowan Old Style", serif;
+  margin: 0;
+  padding: 0;
+}
+
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 32px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.topbar .eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.topbar h1 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: 26px;
+  margin-top: 0;
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.btn {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover { background: #2A3B57; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-secondary:hover { background: var(--border); }
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+  padding: 6px 12px;
+  font-size: 11px;
+}
+.btn-danger:hover { background: var(--danger); color: white; }
+
+.add-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 12px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td { background: #FBF9F4; }
+
+.id-badge {
+  font-family: "Courier New", monospace;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.actions { display: flex; gap: 8px; align-items: center; }
+
+.message {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  border-left: 4px solid;
+}
+.message.ok { background: #EEF4EF; border-color: var(--success); color: var(--success); }
+.message.err { background: #F7EDEA; border-color: var(--danger); color: var(--danger); }
+
+form.inline { display: inline; margin: 0; }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176,141,46,0.15);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--ink); }
+
+.empty {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
