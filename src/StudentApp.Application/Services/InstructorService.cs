@@ -53,7 +53,9 @@ public class InstructorService
         return (true, "Instructor deleted successfully.");
     }
 
-    public List<Instructor> ListAll() => _uow.Instructors.GetAll();
+    public List<Instructor> ListAll(string? search = null) => _uow.Instructors.GetAll()
+        .Where(i => SearchHelper.Matches(search, i.InstructorId, i.FirstName, i.LastName, $"{i.FirstName} {i.LastName}"))
+        .ToList();
 
     public Instructor? GetById(int id) => _uow.Instructors.GetById(id);
 }

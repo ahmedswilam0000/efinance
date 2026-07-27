@@ -4,6 +4,9 @@ obj/
 *.user
 *.suo
 
+## Serilog file sink output
+Logs/
+
 ## Visual Studio / Rider / VS Code
 .vs/
 .idea/

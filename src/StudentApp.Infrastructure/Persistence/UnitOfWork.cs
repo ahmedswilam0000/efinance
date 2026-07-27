@@ -19,7 +19,27 @@ public class UnitOfWork : IUnitOfWork
     public UnitOfWork(string connectionString)
     {
         _connection = new SqlConnection(connectionString);
-        _connection.Open();
+        var opened = false;
+        try
+        {
+            _connection.Open();
+            opened = true;
+        }
+        catch
+        {
+            throw;
+        }
+        finally
+        {
+            // If Open() failed, the connection never entered a usable state for the
+            // rest of this UnitOfWork's lifetime, so release it here instead of relying
+            // on the caller to dispose a half-constructed UnitOfWork.
+            if (!opened)
+            {
+                _connection.Close();
+                _connection.Dispose();
+            }
+        }
     }
 
     public IStudentRepository Students => _students ??= new StudentRepository(_connection, _transaction);

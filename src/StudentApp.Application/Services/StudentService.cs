@@ -53,8 +53,10 @@ public class StudentService
         return _uow.Students.DeleteStudent(studentId, permanently);
     }
 
-    public List<Student> ListActiveStudents()
+    public List<Student> ListActiveStudents(string? search = null)
     {
-        return _uow.Students.GetAllActive();
+        return _uow.Students.GetAllActive()
+            .Where(s => SearchHelper.Matches(search, s.StudentId, s.FirstName, s.LastName, $"{s.FirstName} {s.LastName}"))
+            .ToList();
     }
 }

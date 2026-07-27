@@ -10,3 +10,5 @@ public record CreateInstructorRequest(string FirstName, string LastName, string 
 public record UpdateInstructorRequest(string Department);
 
 public record CreateEnrollmentRequest(int StudentId, int CourseId);
+
+public record LoginRequest(string Username, string Password);

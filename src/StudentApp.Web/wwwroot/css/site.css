@@ -46,6 +46,28 @@ body {
   letter-spacing: 0.01em;
 }
 
+.navbar {
+  background: #24344F;
+  padding: 0 32px;
+  display: flex;
+  gap: 4px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar a {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  padding: 12px 14px;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
 .container {
   max-width: 900px;
   margin: 40px auto;
@@ -104,6 +126,28 @@ h2 {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 16px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+}
+.search-row input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176,141,46,0.15);
 }
 
 table {
@@ -171,6 +215,22 @@ form.inline { display: inline; margin: 0; }
   background: var(--paper);
 }
 .field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176,141,46,0.15);
+}
+
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+}
+.field select:focus {
   outline: none;
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(176,141,46,0.15);

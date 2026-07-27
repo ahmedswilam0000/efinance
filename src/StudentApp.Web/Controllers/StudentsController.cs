@@ -13,9 +13,10 @@ public class StudentsController : Controller
     }
 
     // GET: /Students
-    public IActionResult Index()
+    public IActionResult Index(string? search)
     {
-        var students = _service.ListActiveStudents();
+        ViewBag.Search = search;
+        var students = _service.ListActiveStudents(search);
         return View(students);
     }
 

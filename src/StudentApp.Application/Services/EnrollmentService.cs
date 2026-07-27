@@ -43,5 +43,7 @@ public class EnrollmentService
         return (true, "Enrollment removed.");
     }
 
-    public List<Enrollment> ListAll() => _uow.Enrollments.GetAll();
+    public List<Enrollment> ListAll(string? search = null) => _uow.Enrollments.GetAll()
+        .Where(e => SearchHelper.Matches(search, e.StudentCourseId, e.StudentName, e.CourseName))
+        .ToList();
 }

@@ -1,8 +1,15 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="card">
+    <h2>Welcome</h2>
+    <p>Manage students, courses, instructors, and enrollments for the university records system.</p>
+
+    <div class="add-row" style="justify-content: flex-start; gap: 12px; flex-wrap: wrap;">
+        <a href="/Students" class="btn">Students</a>
+        <a href="/Courses" class="btn">Courses</a>
+        <a href="/Instructors" class="btn">Instructors</a>
+        <a href="/Enrollments" class="btn">Enrollments</a>
+    </div>
 </div>

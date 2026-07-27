@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentApp.Api.Models;
 using StudentApp.Application.Services;
@@ -19,12 +20,12 @@ public class StudentsApiController : ControllerBase
         _service = service;
     }
 
-    /// <summary>Gets all active (non-deleted) students.</summary>
+    /// <summary>Gets all active (non-deleted) students, optionally filtered by id or name.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<Student>), StatusCodes.Status200OK)]
-    public ActionResult<List<Student>> GetAll()
+    public ActionResult<List<Student>> GetAll([FromQuery] string? search = null)
     {
-        return Ok(_service.ListActiveStudents());
+        return Ok(_service.ListActiveStudents(search));
     }
 
     /// <summary>Gets a single active student by id.</summary>
@@ -39,9 +40,11 @@ public class StudentsApiController : ControllerBase
     }
 
     /// <summary>Registers a new student.</summary>
+    [Authorize]
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Register([FromBody] RegisterStudentRequest request)
     {
         var (code, message) = _service.RegisterStudent(request.FirstName, request.LastName, request.Email, request.EnrollmentYear);
@@ -50,9 +53,11 @@ public class StudentsApiController : ControllerBase
     }
 
     /// <summary>Changes a student's enrollment year.</summary>
+    [Authorize]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Update(int id, [FromBody] UpdateStudentRequest request)
     {
         var (code, message) = _service.ChangeEnrollmentYear(id, request.EnrollmentYear);
@@ -61,9 +66,11 @@ public class StudentsApiController : ControllerBase
     }
 
     /// <summary>Soft-deletes (or, optionally, hard-deletes) a student.</summary>
+    [Authorize]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Delete(int id, [FromQuery] bool permanently = false)
     {
         var (code, message) = _service.RemoveStudent(id, permanently);

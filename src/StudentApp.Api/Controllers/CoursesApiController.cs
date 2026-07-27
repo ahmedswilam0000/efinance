@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentApp.Api.Models;
 using StudentApp.Application.Services;
@@ -19,12 +20,12 @@ public class CoursesApiController : ControllerBase
         _service = service;
     }
 
-    /// <summary>Gets all courses.</summary>
+    /// <summary>Gets all courses, optionally filtered by id, name, or code.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<Course>), StatusCodes.Status200OK)]
-    public ActionResult<List<Course>> GetAll()
+    public ActionResult<List<Course>> GetAll([FromQuery] string? search = null)
     {
-        return Ok(_service.ListAll());
+        return Ok(_service.ListAll(search));
     }
 
     /// <summary>Gets a single course by id.</summary>
@@ -39,9 +40,11 @@ public class CoursesApiController : ControllerBase
     }
 
     /// <summary>Creates a new course.</summary>
+    [Authorize]
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Create([FromBody] CreateCourseRequest request)
     {
         var (ok, message) = _service.AddCourse(request.CourseName, request.CourseCode, request.CreditHours, request.InstructorId);
@@ -50,9 +53,11 @@ public class CoursesApiController : ControllerBase
     }
 
     /// <summary>Updates a course's credit hours and/or instructor.</summary>
+    [Authorize]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Update(int id, [FromBody] UpdateCourseRequest request)
     {
         var (ok, message) = _service.UpdateCourse(id, request.CreditHours, request.InstructorId);
@@ -61,9 +66,11 @@ public class CoursesApiController : ControllerBase
     }
 
     /// <summary>Deletes a course.</summary>
+    [Authorize]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Delete(int id)
     {
         var (ok, message) = _service.DeleteCourse(id);

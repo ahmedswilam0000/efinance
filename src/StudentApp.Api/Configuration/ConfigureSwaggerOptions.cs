@@ -29,5 +29,20 @@ public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
                     : "REST API for managing students, courses, instructors, and enrollments."
             });
         }
+
+        options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = ParameterLocation.Header,
+            Description = "Enter the JWT token obtained from POST /api/v{version}/auth/login."
+        });
+
+        options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+        });
     }
 }

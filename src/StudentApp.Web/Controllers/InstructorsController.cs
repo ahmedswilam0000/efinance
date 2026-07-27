@@ -12,9 +12,10 @@ public class InstructorsController : Controller
         _service = service;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string? search)
     {
-        return View(_service.ListAll());
+        ViewBag.Search = search;
+        return View(_service.ListAll(search));
     }
 
     public IActionResult Create() => View();

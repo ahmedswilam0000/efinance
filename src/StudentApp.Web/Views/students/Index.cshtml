@@ -10,13 +10,18 @@
         </div>
     }
 
+    <form method="get" action="/Students" class="search-row">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Search by name or ID..." />
+        <button type="submit" class="btn btn-secondary">Search</button>
+    </form>
+
     <div class="add-row">
         <a href="/Students/Create" class="btn">+ Add Student</a>
     </div>
 
     @if (Model.Count == 0)
     {
-        <p class="empty">No students yet. Add the first one.</p>
+        <p class="empty">@(string.IsNullOrWhiteSpace(ViewBag.Search as string) ? "No students yet. Add the first one." : "No students match your search.")</p>
     }
     else
     {

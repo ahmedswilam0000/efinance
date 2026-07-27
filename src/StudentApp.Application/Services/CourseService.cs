@@ -57,7 +57,9 @@ public class CourseService
         return (true, "Course deleted successfully.");
     }
 
-    public List<Course> ListAll() => _uow.Courses.GetAll();
+    public List<Course> ListAll(string? search = null) => _uow.Courses.GetAll()
+        .Where(c => SearchHelper.Matches(search, c.CourseId, c.CourseName, c.CourseCode))
+        .ToList();
 
     public Course? GetById(int id) => _uow.Courses.GetById(id);
 }
